@@ -1,0 +1,7 @@
+License decision pending
+
+The supplied archive did not contain a project-wide license. The remote
+repository could not be examined. Preserve any existing license when merging.
+MIT is recommended for new WebTools code once its rights holder approves.
+This notice does not grant rights to the supplied examples or relicense any
+dependency. See THIRD_PARTY_NOTICES.md and docs/LICENSES.md.

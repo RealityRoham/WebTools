@@ -1,0 +1,26 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - run: php -l index.php
+      - run: npm ci && npm run build && npm run lint && npm test && npm run static
+      - run: python3 -m pip install playwright && python3 -m playwright install --with-deps chromium
+      - run: |
+          php -S 127.0.0.1:8123 > /tmp/webtools-server.log 2>&1 &
+          sleep 1
+          python3 tests/smoke.py
+          python3 tests/boundary.py
+          python3 tests/catalog.py
+          python3 tests/react.py

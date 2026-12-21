@@ -1,0 +1,233 @@
+:root {
+  --text: #0d0d0d;
+  --animate-bg: rgba(243, 243, 243, 0.9);
+  --animate-bg-tint: #bfc0cb;
+  --animate-bg-hover: #eae9e9;
+  --animate-text: #17181c;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+  --duration-micro: 80ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --p10-opacity-dur: var(--duration-very-slow);
+  --p10-rotate-dur: var(--duration-very-slow);
+  --p10-rotate-from: 80deg;
+  --p10-bob-dur: var(--duration-very-slow);
+  --p10-y-amount: 40px;
+  --p10-blur-dur: var(--duration-very-slow);
+  --p10-blur-from: 10px;
+  --p10-blur-out-from: 4px;
+  --p10-path-dur: var(--duration-very-slow);
+  --p10-path-delay: var(--duration-micro);
+  --p10-out-dur: var(--duration-very-slow);
+  --p10-ease-out: var(--ease-smooth-out);
+  --p10-ease-opacity: var(--ease-smooth-out);
+  --p10-ease-rotate: var(--ease-smooth-out);
+  --p10-ease-bob: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --p10-ease-path: var(--ease-smooth-out);
+}
+
+html[data-theme="dark"] {
+  --text: #ffffff;
+  --animate-bg: rgba(255, 255, 255, 0.04);
+  --animate-bg-tint: transparent;
+  --animate-bg-hover: rgba(255, 255, 255, 0.06);
+  --animate-bg-pressed: rgba(255, 255, 255, 0.08);
+  --animate-text: #e3e3e3;
+  --animate-text-disabled: rgba(227, 227, 227, 0.5);
+}
+
+/* The library card, at its size: the stage of the card on library.html. */
+:where(.card), :where(.card) *, :where(.card) *::before, :where(.card) *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.card { position: relative; width: 296px; height: 260px; color: var(--text); font-family: var(--font-sans); }
+.card > .card-stage { inset: 0; width: auto; height: auto; max-width: none; border-radius: 0; }
+.card > .card-stage::after { content: none; }
+
+.card-stage {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 296px;
+  max-width: calc(100% - 24px);
+  height: 260px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--stage-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--stage-border);
+  pointer-events: none;
+  z-index: 10;
+}
+html[data-theme="dark"] .card-stage {
+  background: #131313;
+}
+html[data-theme="dark"] .card-stage::after {
+  box-shadow: inset 0 0 0 1px rgba(191, 192, 203, 0.08);
+}
+.btn-animate {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 40px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--animate-text);
+  background-color: var(--animate-bg-tint);
+  background-image: linear-gradient(90deg, var(--animate-bg) 0%, var(--animate-bg) 100%);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, filter 0.15s ease;
+  z-index: 5;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .btn-animate {
+  background-color: transparent;
+  background-image: none;
+  background: var(--animate-bg);
+}
+.btn-animate:hover {
+  filter: brightness(0.98);
+}
+html[data-theme="dark"] .btn-animate:hover {
+  background: var(--animate-bg-hover);
+  filter: none;
+}
+html[data-theme="dark"] .btn-animate:active {
+  background: var(--animate-bg-pressed);
+  filter: none;
+}
+html[data-theme="dark"] .btn-animate:disabled {
+  background: var(--animate-bg);
+  color: var(--animate-text-disabled);
+  cursor: not-allowed;
+}
+html[data-theme="dark"] .btn-animate:disabled:hover {
+  background: var(--animate-bg);
+  color: var(--animate-text-disabled);
+}
+.btn-animate:active {
+  filter: brightness(0.95);
+}
+.btn-animate:focus-visible {
+  outline: 2px solid var(--animate-text);
+  outline-offset: 2px;
+}
+.btn-animate[data-proto="15"] {
+  min-width: 75px;
+}
+.stage-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 56px;
+}
+.p10-stage-inner {
+  padding-bottom: 0;
+}
+.p10-check {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 48px;
+  background: #35BA00;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05) inset,
+        0 1px 1px 0 rgba(0, 0, 0, 0.10),
+        0 1px 4px 0 rgba(0, 0, 0, 0.08),
+        0 -1px 1px 0 rgba(0, 0, 0, 0.09) inset;
+  transform-origin: center;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+.p10-check svg {
+  width: 48px;
+  height: 48px;
+  display: block;
+  overflow: visible;
+}
+.p10-check svg path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+}
+.p10-check[data-state="in"] {
+  animation: p10-fade   var(--p10-opacity-dur) var(--p10-ease-opacity) forwards,
+        p10-rotate var(--p10-rotate-dur)  var(--p10-ease-rotate)  forwards,
+        p10-blur   var(--p10-blur-dur)    var(--p10-ease-out)     forwards,
+        p10-bob    var(--p10-bob-dur)     var(--p10-ease-bob)     forwards;
+}
+.p10-check[data-state="in"] svg path {
+  animation: p10-draw var(--p10-path-dur) var(--p10-ease-path) var(--p10-path-delay, 0ms) forwards;
+}
+.p10-check.is-exiting {
+  animation: p10-fade-out var(--p10-out-dur) var(--p10-ease-out) forwards,
+        p10-blur-out var(--p10-out-dur) var(--p10-ease-out) forwards;
+}
+
+@media (max-width: 639px) {
+.card-stage {
+  right: 12px;
+  width: auto;
+  max-width: none;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.p10-check {
+  transform: none !important;
+  filter: none !important;
+}
+.p10-check svg path {
+  stroke-dashoffset: 0 !important;
+}
+}
+
+@keyframes p10-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes p10-rotate {
+      from { transform: rotate(var(--p10-rotate-from)); }
+      to   { transform: rotate(0deg); }
+    }
+
+@keyframes p10-blur {
+      from { filter: blur(var(--p10-blur-from)); }
+      to   { filter: blur(0); }
+    }
+
+@keyframes p10-bob {
+      from { translate: 0 var(--p10-y-amount); }
+      to   { translate: 0 0; }
+    }
+
+@keyframes p10-draw { to { stroke-dashoffset: 0; } }
+
+@keyframes p10-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes p10-blur-out {
+      from { filter: blur(0); }
+      to   { filter: blur(var(--p10-blur-out-from)); }
+    }

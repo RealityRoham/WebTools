@@ -1,0 +1,219 @@
+:root {
+  --text: #0d0d0d;
+  --surface-bg: #ffffff;
+  --material-shadow: 0 4px 42px 0 rgba(0, 0, 0, 0.06),
+        0 2px 6px 0 rgba(0, 0, 0, 0.05),
+        0 0 0 1px rgba(0, 0, 0, 0.06);
+  --icon-color: #0d0d0d;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --p23-color: #f40051;
+  --p23-fill-dur: 150ms;
+  --p23-pop-dur: 350ms;
+  --p23-pop-ease: cubic-bezier(0.34, 1.96, 0.64, 1);
+  --p23-particle-dur: 600ms;
+  --p23-particle-dist: 20px;
+  --p23-particle-size: 2.5px;
+  --p23-ease: var(--ease-smooth-out);
+}
+
+html[data-theme="dark"] {
+  --text: #ffffff;
+  --surface-bg: #181818;
+  --material-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+        inset 0 0 0 1px rgba(196, 196, 196, 0.08);
+  --icon-color: #ededed;
+}
+
+/* The library card, at its size: the stage of the card on library.html. */
+:where(.card), :where(.card) *, :where(.card) *::before, :where(.card) *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.card { position: relative; width: 296px; height: 260px; color: var(--text); font-family: var(--font-sans); }
+.card > .card-stage { inset: 0; width: auto; height: auto; max-width: none; border-radius: 0; }
+.card > .card-stage::after { content: none; }
+
+.card-stage {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 296px;
+  max-width: calc(100% - 24px);
+  height: 260px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--stage-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--stage-border);
+  pointer-events: none;
+  z-index: 10;
+}
+html[data-theme="dark"] .card-stage {
+  background: #131313;
+}
+html[data-theme="dark"] .card-stage::after {
+  box-shadow: inset 0 0 0 1px rgba(191, 192, 203, 0.08);
+}
+.stage-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 56px;
+}
+.stage-inner--no-btn {
+  padding-bottom: 0;
+}
+.p-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  background: var(--surface-bg);
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--material-shadow);
+}
+.p23-like {
+  height: 36px;
+  padding: 8px 12px;
+}
+.p23-heart {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  color: var(--icon-color);
+  transition: color var(--p23-fill-dur) var(--p23-ease);
+}
+.p23-heart-icon {
+  display: inline-flex;
+  transform-origin: center;
+  will-change: transform;
+}
+.p23-heart svg {
+  display: block;
+  overflow: visible;
+}
+.p23-heart svg path {
+  fill: transparent;
+  stroke: currentColor;
+  transition: fill var(--p23-fill-dur) var(--p23-ease),
+        stroke var(--p23-fill-dur) var(--p23-ease);
+}
+.p23-like[data-liked="true"] .p23-heart {
+  color: var(--p23-color);
+}
+.p23-like[data-liked="true"] .p23-heart svg path {
+  fill: currentColor;
+}
+.p23-like[data-liked="true"] .p23-heart-icon {
+  animation: p23-pop var(--p23-pop-dur) var(--p23-pop-ease);
+}
+.p23-particles {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  color: var(--p23-color);
+}
+.p23-particles i {
+  position: absolute;
+  left: calc(var(--p23-particle-size) * var(--psize, 1) / -2);
+  top: calc(var(--p23-particle-size) * var(--psize, 1) / -2);
+  width: calc(var(--p23-particle-size) * var(--psize, 1));
+  height: calc(var(--p23-particle-size) * var(--psize, 1));
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+}
+.p23-like.is-bursting .p23-particles i {
+  animation: p23-burst var(--pdur, var(--p23-particle-dur)) ease-out var(--pdelay, 0ms) forwards;
+}
+.p23-particles i:nth-child(1) {
+  --px: var(--p23-particle-dist);
+  --py: 0px;
+}
+.p23-particles i:nth-child(2) {
+  --px: calc(var(--p23-particle-dist) *  0.57);
+  --py: calc(var(--p23-particle-dist) *  0.57);
+}
+.p23-particles i:nth-child(3) {
+  --px: 0px;
+  --py: var(--p23-particle-dist);
+}
+.p23-particles i:nth-child(4) {
+  --px: calc(var(--p23-particle-dist) * -0.57);
+  --py: calc(var(--p23-particle-dist) *  0.57);
+}
+.p23-particles i:nth-child(5) {
+  --px: calc(var(--p23-particle-dist) * -1);
+  --py: 0px;
+}
+.p23-particles i:nth-child(6) {
+  --px: calc(var(--p23-particle-dist) * -0.57);
+  --py: calc(var(--p23-particle-dist) * -0.57);
+}
+.p23-particles i:nth-child(7) {
+  --px: 0px;
+  --py: calc(var(--p23-particle-dist) * -1);
+}
+.p23-particles i:nth-child(8) {
+  --px: calc(var(--p23-particle-dist) *  0.57);
+  --py: calc(var(--p23-particle-dist) * -0.57);
+}
+.p23-like::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.p23-particles i {
+  animation: none !important;
+}
+}
+
+@media (max-width: 639px) {
+.card-stage {
+  right: 12px;
+  width: auto;
+  max-width: none;
+}
+}
+
+@keyframes p23-pop {
+      0%   { transform: scale(1); }
+      30%  { transform: scale(0.82); }
+      100% { transform: scale(1); }
+    }
+
+@keyframes p23-burst {
+      0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+      20%  { opacity: 1; transform: translate(calc(var(--px) * 0.25), calc(var(--py) * 0.25)) scale(1); }
+      100% { opacity: 0; transform: translate(var(--px), var(--py)) scale(var(--p-end-scale, 0.6)); }
+    }

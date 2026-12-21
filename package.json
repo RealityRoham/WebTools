@@ -21,7 +21,7 @@
     "terser": "5.51.4"
   },
   "devDependencies": {
-    "eslint": "9.39.5",
+    "eslint": "10.17.0",
     "globals": "17.15.1",
     "stylelint": "16.26.1"
   },
